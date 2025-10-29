@@ -2,20 +2,20 @@
   <h2>Lista de Palabras</h2>
 
   <ul>
-    <li *ngFor="let palabra of palabras; let i = index">
-
-      <div *ngIf="palabraEnEdicion !== i">
-        {{ palabra }}
-        <button (click)="editar(i, palabra)">✏️ Editar</button>
-        <button (click)="eliminar(i)">🗑️ Eliminar</button>
+    <li *ngFor="let palabra of palabras; index as i">
+      <!-- Modo edición -->
+      <div *ngIf="palabraEditando === i; else mostrarPalabra">
+        <input [(ngModel)]="palabraTemporal" class="input-editar" />
+        <button (click)="guardarEdicion(i)">💾 Guardar</button>
+        <button (click)="cancelarEdicion()">❌ Cancelar</button>
       </div>
 
-      <div *ngIf="palabraEnEdicion === i">
-        <input [(ngModel)]="palabraEditadaTemp" />
-        <button (click)="guardarEdicion(i)">Guardar</button>
-        <button (click)="cancelarEdicion()">Cancelar</button>
-      </div>
-
+      <!-- Modo visualización -->
+      <ng-template #mostrarPalabra>
+        <span>{{ i + 1 }}. {{ palabra }}</span>
+        <button (click)="activarEdicion(i, palabra)">✏️ Editar</button>
+        <button (click)="eliminarPalabra(i)">🗑️ Eliminar</button>
+      </ng-template>
     </li>
   </ul>
 </div>

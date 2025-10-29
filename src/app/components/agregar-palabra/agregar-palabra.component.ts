@@ -9,7 +9,6 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./agregar-palabra.component.css']
 })
 export class AgregarPalabraComponent {
-
   nuevaPalabra: string = '';
 
   @Output() palabraAgregada = new EventEmitter<string>();

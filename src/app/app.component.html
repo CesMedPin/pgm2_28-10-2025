@@ -1,9 +1,9 @@
-<div class="contenedor-principal">
+<div class="app-container">
   <app-agregar-palabra (palabraAgregada)="onPalabraAgregada($event)"></app-agregar-palabra>
 
   <app-lista-palabras
     [palabras]="palabras"
-    (palabraEliminada)="onPalabraEliminada($event)"
-    (palabraEditada)="onPalabraEditada($event)"
+    (eliminar)="onEliminarPalabra($event)"
+    (editar)="onEditarPalabra($event)"
   ></app-lista-palabras>
 </div>

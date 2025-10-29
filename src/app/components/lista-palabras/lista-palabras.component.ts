@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,31 +10,30 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./lista-palabras.component.css']
 })
 export class ListaPalabrasComponent {
-
   @Input() palabras: string[] = [];
-  @Output() palabraEliminada = new EventEmitter<number>();
-  @Output() palabraEditada = new EventEmitter<{ index: number, nuevaPalabra: string }>();
+  @Output() eliminar = new EventEmitter<number>();
+  @Output() editar = new EventEmitter<{ index: number; nuevaPalabra: string }>();
 
-  palabraEnEdicion: number | null = null;
-  palabraEditadaTemp: string = '';
+  palabraEditando: number | null = null;
+  palabraTemporal: string = '';
 
-  editar(i: number, palabra: string) {
-    this.palabraEnEdicion = i;
-    this.palabraEditadaTemp = palabra;
+  eliminarPalabra(index: number) {
+    this.eliminar.emit(index);
   }
 
-  guardarEdicion(i: number) {
-    if (this.palabraEditadaTemp.trim()) {
-      this.palabraEditada.emit({ index: i, nuevaPalabra: this.palabraEditadaTemp.trim() });
-      this.palabraEnEdicion = null;
-    }
+  activarEdicion(index: number, palabra: string) {
+    this.palabraEditando = index;
+    this.palabraTemporal = palabra;
+  }
+
+  guardarEdicion(index: number) {
+    this.editar.emit({ index, nuevaPalabra: this.palabraTemporal });
+    this.palabraEditando = null;
+    this.palabraTemporal = '';
   }
 
   cancelarEdicion() {
-    this.palabraEnEdicion = null;
-  }
-
-  eliminar(i: number) {
-    this.palabraEliminada.emit(i);
+    this.palabraEditando = null;
+    this.palabraTemporal = '';
   }
 }

@@ -10,18 +10,25 @@ import { ListaPalabrasComponent } from './components/lista-palabras/lista-palabr
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-
   palabras: string[] = [];
 
-  onPalabraAgregada(palabra: string) {
-    this.palabras.push(palabra);
+  // Agregar palabra nueva
+  onPalabraAgregada(nueva: string) {
+    this.palabras.push(nueva);
+    this.palabras.sort();
   }
 
-  onPalabraEliminada(index: number) {
+  // Eliminar palabra por índice
+  onEliminarPalabra(index: number) {
     this.palabras.splice(index, 1);
   }
 
-  onPalabraEditada(event: { index: number, nuevaPalabra: string }) {
-    this.palabras[event.index] = event.nuevaPalabra;
+  // Editar palabra
+  onEditarPalabra(data: { index: number; nuevaPalabra: string }) {
+    const { index, nuevaPalabra } = data;
+    if (nuevaPalabra.trim()) {
+      this.palabras[index] = nuevaPalabra.trim();
+      this.palabras.sort();
+    }
   }
 }
