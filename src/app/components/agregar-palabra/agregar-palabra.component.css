@@ -1,0 +1,8 @@
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.input-text {
+  flex: 1;
+}
